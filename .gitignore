@@ -1,0 +1,45 @@
+# build output
+build/
+out/
+.vs/
+x64/
+Debug/
+Release/
+*.o
+*.obj
+*.exe
+*.pdb
+*.ilk
+*.user
+
+# files the game writes while running
+Data/savegame.txt
+Data/leaderboard.txt
+Data/settings.txt
+
+# third-party (SEGA) art and audio: kept locally, never committed
+Data/sonic.png
+Data/tails.png
+Data/knuckles.png
+Data/enemies.png
+Data/items.png
+Data/sparkle.png
+Data/bg_labyrinth.png
+Data/labyrinth.ogg
+Data/jump.wav
+Data/ring.wav
+Data/destroy.wav
+Data/hurt.wav
+Data/life.wav
+Data/boost.wav
+Data/warp.wav
+Data/menu.wav
+Data/select.wav
+Data/goal.wav
+Data/crumble.wav
+Data/bosshit.wav
+Data/explosion.wav
+Data/spring.wav
+Data/flying.wav
+Data/shot.wav
+Data/tired.wav
