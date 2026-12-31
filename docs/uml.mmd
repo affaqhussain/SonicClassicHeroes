@@ -1,0 +1,128 @@
+classDiagram
+direction LR
+class Entity {
+  <<abstract>>
+  #HitBox box
+  #float vx, vy
+  +draw()*
+}
+class Character {
+  <<abstract>>
+  +update()
+  +topSpeed()*
+  +applyBoost()
+}
+class Sonic
+class Tails
+class Knuckles
+class HyperHero
+class Ability {
+  <<abstract>>
+  +update()*
+  +reset()*
+}
+class FlightAbility
+class PunchAbility
+class Enemy {
+  <<abstract>>
+  +update()
+  +takeHit()
+  #behave()*
+}
+class FlyingEnemy {
+  <<abstract>>
+}
+class CrawlingEnemy {
+  <<abstract>>
+}
+class BatBrain
+class BeeBot
+class MotoBug
+class CrabMeat
+class EggStinger
+class Collectible {
+  <<abstract>>
+  +onCollect()*
+}
+class Ring
+class ExtraLife
+class SpecialBoost
+class Projectile
+class Effect
+Entity <|-- Character
+Entity <|-- Enemy
+Entity <|-- Collectible
+Entity <|-- Projectile
+Entity <|-- Effect
+Character <|-- Sonic
+Character <|-- Tails
+Character <|-- Knuckles
+Character <|-- HyperHero
+Character *-- Ability
+Ability <|-- FlightAbility
+Ability <|-- PunchAbility
+Enemy <|-- FlyingEnemy
+Enemy <|-- CrawlingEnemy
+Enemy <|-- EggStinger
+FlyingEnemy <|-- BatBrain
+FlyingEnemy <|-- BeeBot
+CrawlingEnemy <|-- MotoBug
+CrawlingEnemy <|-- CrabMeat
+Collectible <|-- Ring
+Collectible <|-- ExtraLife
+Collectible <|-- SpecialBoost
+class Level {
+  <<abstract>>
+  +physics()*
+  +music()*
+}
+class LabyrinthZone
+class IceCapZone
+class DeathEggZone
+class BossZone
+Level <|-- LabyrinthZone
+Level <|-- IceCapZone
+Level <|-- DeathEggZone
+Level <|-- BossZone
+Level *-- CollapseTrigger
+Level ..> PhysicsProfile
+class Team
+class World
+class EntityList~T~
+Team *-- Character
+Team *-- FollowerAI
+World *-- Team
+World *-- TileMap
+World *-- Level
+World *-- EntityList~T~
+World *-- CheatCode
+class Game
+class GameState {
+  <<abstract>>
+  +update()*
+  +draw()*
+}
+class MenuState
+class NameEntryState
+class OptionsState
+class LeaderboardState
+class PlayState
+class ResultState
+GameState <|-- MenuState
+GameState <|-- NameEntryState
+GameState <|-- OptionsState
+GameState <|-- LeaderboardState
+GameState <|-- PlayState
+GameState <|-- ResultState
+Game o-- GameState
+Game *-- Assets
+Game *-- AudioManager
+Game *-- Settings
+Game *-- Input
+Game *-- BitmapFont
+Game *-- Leaderboard
+Game *-- SaveManager
+Game *-- Session
+PlayState *-- World
+PlayState *-- HUD
+MenuState *-- MenuList
