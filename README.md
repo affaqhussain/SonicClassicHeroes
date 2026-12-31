@@ -64,7 +64,6 @@ SFML 3 is not supported. To run the game, add the files listed in [Data/ASSETS.m
     docs/    class diagram and screenshots
 
 ## Credits and legal
-Developed with AI assistance (Claude).
 This is a non-commercial, educational fan project. Sonic the Hedgehog and related characters are
 trademarks of SEGA, which is not affiliated with and does not endorse this project.
 SEGA sprites and audio are not distributed here; they appear only in the screenshots.
